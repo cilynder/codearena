@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>플레이</title>
+  <meta name="theme-color" content="#090d18">
+  <title>게임 플레이 | CodeArena</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header>
-    <a class="logo" href="index.html">← 목록</a>
-    <h1 id="title"></h1>
+    <a class="logo" href="index.html">← <span>CODEARENA</span></a>
+    <a class="back" href="index.html">게임 목록으로</a>
   </header>
   <main>
+    <div class="play-head">
+      <div><h1 id="title">게임 불러오는 중...</h1><p id="desc"></p></div>
+    </div>
     <div class="stage"><iframe id="frame" title="게임 화면" allow="fullscreen; autoplay; gamepad"></iframe></div>
     <div class="toolbar">
-      <span>최고 점수: <strong id="best">-</strong></span>
-      <button id="restart">다시 시작</button>
-      <button id="fullscreen">전체 화면</button>
+      <span class="score">최고 점수: <strong id="best">-</strong></span>
+      <button class="btn" id="restart">↻ 다시 시작</button>
+      <button class="btn primary" id="fullscreen">전체 화면</button>
     </div>
-    <p id="desc"></p>
+    <p class="description">게임 기록은 현재 브라우저에 저장됩니다. 다른 기기나 브라우저와 자동으로 동기화되지는 않습니다.</p>
   </main>
+  <footer class="footer">CODEARENA · HAVE FUN!</footer>
   <script src="games/games.js"></script>
   <script src="assets/play.js"></script>
 </body>
