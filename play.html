@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>플레이</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">← 목록</a>
+    <h1 id="title"></h1>
+  </header>
+  <main>
+    <div class="stage"><iframe id="frame" title="게임 화면" allow="fullscreen; autoplay; gamepad"></iframe></div>
+    <div class="toolbar">
+      <span>최고 점수: <strong id="best">-</strong></span>
+      <button id="restart">다시 시작</button>
+      <button id="fullscreen">전체 화면</button>
+    </div>
+    <p id="desc"></p>
+  </main>
+  <script src="games/games.js"></script>
+  <script src="assets/play.js"></script>
+</body>
+</html>
