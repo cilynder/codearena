@@ -1,15 +1,6 @@
 /*
   게임 등록 파일
   새 게임을 추가할 때 아래 배열에 객체를 하나 더 넣으면 메인 페이지에 자동으로 표시돼.
-
-  필수에 가까운 항목:
-  - id: 게임을 구분하는 고유 이름
-  - title: 게임 이름
-  - description: 짧은 설명
-  - category: 장르
-  - icon: 카드에 표시할 이모지
-  - color: 카드 배경색
-  - gameUrl: 실제 게임 HTML 파일 경로
 */
 window.PLAYHUB_GAMES = [
   {
@@ -35,5 +26,17 @@ window.PLAYHUB_GAMES = [
     color: "#26334b",
     coverLabel: "COMDUCK TYCOON",
     gameUrl: "games/comduck-tycoon/index.html"
+  },
+  {
+    id: "if-work-can-end",
+    title: "일이 끝날 수 있다면!",
+    description: "개성 있는 셰프들과 식당을 운영하는 스토리형 경영 시뮬레이션.",
+    category: "시뮬레이션",
+    players: "1인 · 식당 경영",
+    badge: "NEW",
+    icon: "🍽️",
+    color: "#7b2938",
+    coverLabel: "KITCHEN CHRONICLE",
+    gameUrl: "games/if_work_can_end/일이끝날수있다면.html"
   }
 ];

@@ -1,0 +1,17 @@
+/* 상인 배너만 가로 폭을 소폭 확장합니다. 상품 목록은 46%, 상인 패널은 54%로 배분합니다. */
+  .merchant-layout.grid.two {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    align-items: stretch;
+  }
+  .merchant-layout.grid.two > .merchant-side-panel {
+    width: 100%;
+    min-width: 0;
+  }
+  .merchant-layout.grid.two .merchant-portrait {
+    width: 100% !important;
+  }
+  @media (max-width: 760px) {
+    .merchant-layout.grid.two {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }

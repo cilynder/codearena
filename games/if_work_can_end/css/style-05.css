@@ -1,0 +1,16 @@
+.merchant-portrait img.merchant-portrait-figure {
+    width:70% !important;
+    height:100% !important;
+    max-width:70% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+  }
+  @media (max-width:760px) {
+    .merchant-portrait img.merchant-portrait-figure {
+      width:70% !important;
+      height:96% !important;
+      max-width:70% !important;
+      max-height:96% !important;
+    }
+  }

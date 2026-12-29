@@ -1,0 +1,58 @@
+/* 상인 초상화를 세로 포스터가 아닌 가로형 배너로 배치합니다. */
+  .merchant-side-panel { min-width:0; }
+  .merchant-portrait {
+    width:100% !important;
+    height:clamp(170px, 18vw, 224px) !important;
+    min-height:160px !important;
+    aspect-ratio:16 / 6;
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+    isolation:isolate;
+    background:#160f10 !important;
+  }
+  .merchant-portrait img.merchant-portrait-backdrop {
+    position:absolute !important;
+    inset:0 !important;
+    z-index:0 !important;
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:cover !important;
+    object-position:center 21% !important;
+    filter:blur(10px) brightness(.48) saturate(.72) !important;
+    opacity:.88 !important;
+    transform:scale(1.08) !important;
+  }
+  .merchant-portrait img.merchant-portrait-figure {
+    position:relative !important;
+    z-index:2 !important;
+    display:block !important;
+    width:auto !important;
+    height:94% !important;
+    max-width:48% !important;
+    max-height:94% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+    filter:drop-shadow(0 5px 12px rgba(0,0,0,.58)) !important;
+  }
+  .merchant-portrait::after {
+    z-index:1 !important;
+    background:linear-gradient(90deg,rgba(10,7,8,.18),transparent 34%,transparent 66%,rgba(10,7,8,.18)),
+               linear-gradient(180deg,rgba(8,5,6,.08),transparent 56%,rgba(8,5,6,.62)) !important;
+  }
+  @media (max-width:760px) {
+    .merchant-portrait {
+      height:clamp(178px, 38vw, 238px) !important;
+      min-height:170px !important;
+      aspect-ratio:16 / 7;
+    }
+    .merchant-portrait img.merchant-portrait-figure {
+      height:96% !important;
+      max-width:54% !important;
+    }
+  }

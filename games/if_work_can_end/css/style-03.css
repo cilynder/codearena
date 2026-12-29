@@ -1,0 +1,56 @@
+.merchant-portrait {
+    width:100% !important;
+    height:clamp(190px, 19vw, 248px) !important;
+    min-height:185px !important;
+    aspect-ratio:16 / 6 !important;
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+    isolation:isolate !important;
+    background:#100b0d !important;
+  }
+  .merchant-portrait img.merchant-portrait-backdrop {
+    position:absolute !important;
+    inset:0 !important;
+    z-index:0 !important;
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:cover !important;
+    object-position:center 48% !important;
+    filter:blur(13px) brightness(.42) saturate(.82) !important;
+    opacity:.96 !important;
+    transform:scale(1.1) !important;
+  }
+  .merchant-portrait img.merchant-portrait-figure {
+    position:relative !important;
+    z-index:2 !important;
+    display:block !important;
+    width:auto !important;
+    height:100% !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+    filter:drop-shadow(0 5px 14px rgba(0,0,0,.62)) !important;
+  }
+  .merchant-portrait::after {
+    z-index:1 !important;
+    background:linear-gradient(90deg,rgba(10,7,8,.16),transparent 25%,transparent 75%,rgba(10,7,8,.16)),
+               linear-gradient(180deg,rgba(8,5,6,.06),transparent 58%,rgba(8,5,6,.52)) !important;
+  }
+  @media (max-width:760px) {
+    .merchant-portrait {
+      height:clamp(180px, 40vw, 238px) !important;
+      min-height:175px !important;
+      aspect-ratio:16 / 7 !important;
+    }
+    .merchant-portrait img.merchant-portrait-figure {
+      height:100% !important;
+      max-width:100% !important;
+    }
+  }
