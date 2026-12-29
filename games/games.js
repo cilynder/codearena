@@ -38,5 +38,29 @@ window.PLAYHUB_GAMES = [
     color: "#7b2938",
     coverLabel: "KITCHEN CHRONICLE",
     gameUrl: "games/if_work_can_end/일이끝날수있다면.html"
+  },
+  {
+    id: "note-rhythm",
+    title: "노트 리듬게임",
+    description: "박자에 맞춰 노트를 치고, 직접 음악을 넣어 나만의 리듬게임을 즐겨 봐.",
+    category: "리듬",
+    players: "1인 · 리듬",
+    badge: "NEW",
+    icon: "🎵",
+    color: "#493b68",
+    coverLabel: "NOTE RHYTHM",
+    gameUrl: "games/note-rhythm/노트 리듬게임.html"
+  },
+  {
+    id: "ball-pop",
+    title: "공 없애기 게임",
+    description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전해 봐.",
+    category: "아케이드",
+    players: "1인 · 점수 도전",
+    badge: "NEW",
+    icon: "🔵",
+    color: "#173d68",
+    coverLabel: "BALL POP",
+    gameUrl: "games/ball-pop/공없애기게임2.html"
   }
 ];

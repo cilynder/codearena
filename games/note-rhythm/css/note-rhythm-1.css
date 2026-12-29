@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--ink:#fff;--panel:#1c1c1e;--deep:#1c1c1e;--line:#48484c;--soft:#b4b4b8;--acc:#fff;--hot:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1c1c1e;color:var(--ink);font:500 16px/1.45 "Gothic A1","Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;user-select:none;-webkit-user-select:none}
+h1,h2,.num{font-family:"Gothic A1","Malgun Gothic",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;min-height:44px;border:0;background:#2e2e31;border-radius:5px;padding:6px 14px;cursor:pointer}
+button:hover{background:#3d3d41}
+button[aria-pressed=true]{background:var(--acc);color:#1c1c1e}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

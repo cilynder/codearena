@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>노트 리듬게임</title>
+<meta name="claude:search" content="내가 친 노트가 그대로 악기 소리가 되는 노트형 리듬게임. 4키부터 7키까지, 난이도 4단계, AI가 만든 곡 4개, 내 음악 파일을 넣으면 목소리와 박자를 듣고 자동으로 노트를 만들어 준다. 노트를 놓치면 그 음이 비어 들린다. 어두운 단색 배경의 단순한 화면. Keysounded vertical scrolling rhythm game, VSRG, 4K 5K 6K 7K mania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="js/note-rhythm-1.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/note-rhythm-1.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<link rel="stylesheet" href="css/note-rhythm-2.css">
+<main id="menu">
+  <section id="sheet">
+    <div id="songs" role="group" aria-label="곡 고르기"></div>
+    <button id="addm">+ 내 음악 넣기</button><input type="file" id="file" accept="audio/*,video/mp4,video/webm" multiple hidden>
+      <div id="srcs" class="row" role="group" aria-label="노트를 만드는 기준" hidden></div>
+      <div id="kms" class="row" role="group" aria-label="키 개수"></div>
+      <div id="dfs" class="row" role="group" aria-label="난이도"></div>
+      <button id="go">시작</button>
+    <div id="foot"><span id="info" aria-live="polite"></span><button id="delm" hidden>삭제</button><button id="openset">설정</button></div>
+  </section>
+</main>
+
+<link rel="stylesheet" href="css/note-rhythm-3.css">
+<div id="hud" hidden>
+  <div class="box" id="hl">점수<span class="num" id="score">0</span></div>
+  <div class="box" id="hr">정확도<span class="num" id="acc">100.00%</span></div>
+  <button id="pauseb" aria-label="일시정지"><svg width="16" height="18" fill="currentColor"><path d="M1 0h5v18H1zM10 0h5v18h-5z"/></svg></button>
+</div>
+
+<link rel="stylesheet" href="css/note-rhythm-4.css">
+<div id="pause" class="dlg" hidden><div class="card">
+  <h2>쉬는 중</h2>
+  <button id="resume">이어하기 (Esc)</button><button id="retry1">처음부터 (R)</button><button id="quit1">곡 고르기 (Q)</button>
+</div></div>
+<div id="result" class="dlg" hidden><div class="card">
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
+    <span class="num" id="rank">S</span>
+    <div><div id="rt"></div><span class="num" id="rs" style="font-size:36px"></span><div id="rx" class="dim"></div></div>
+  </div>
+  <div id="jt"></div>
+  <div id="hist" aria-hidden="true"></div>
+  <div id="ends"><span>빠르게 침</span><span id="tim"></span><span>늦게 침</span></div>
+  <button id="fixoff" hidden></button>
+  <div class="row"><button id="retry2">다시 (R)</button><button id="quit2">곡 고르기 (Q)</button></div>
+</div></div>
+<div id="setting" class="dlg" hidden><div class="card">
+  <h2>설정</h2>
+  <div class="set" id="sets"></div>
+  <div><span id="kt"></span><small class="dim">칸을 누르고 원하는 키를 누르세요</small></div>
+  <div class="row" id="keys"></div>
+  <button id="closeset">닫기</button>
+</div></div>
+
+<script src="js/note-rhythm-2.js"></script>
+</body>
+</html>

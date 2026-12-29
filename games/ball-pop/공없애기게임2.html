@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공 없애기 게임</title>
+
+<link rel="stylesheet" href="css/ball-pop-1.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>공 없애기 게임</h1>
+<p class="subtitle">움직이는 공을 클릭해서 점수를 획득하세요!</p>
+
+<div id="startPanel" class="panel">
+    <h2>게임 시작</h2>
+    <p>목표 점수 25점을 달성해 보세요!</p>
+
+    <button class="start-btn" onclick="startGame()">게임 시작</button>
+
+    <h3>배경 선택</h3>
+    <button class="dark-btn" onclick="setTheme('dark')">어두운 배경</button>
+    <button class="light-btn" onclick="setTheme('light')">밝은 배경</button>
+
+    <br>
+    <button onclick="showRanking()">🏆 랭킹 보기</button>
+</div>
+
+<div id="gamePanel" class="hidden">
+    <div class="hud">
+        <span id="scoreText">점수: 0 / 25</span>
+        <span id="ballText">공 개수: 1 / 15</span>
+        <span id="timeText">게임 시간: 0초</span>
+    </div>
+
+    <canvas id="canvas" width="800" height="600"></canvas>
+    <button onclick="backToMenu()">메뉴로 돌아가기</button>
+</div>
+
+<div id="resultPanel" class="panel hidden">
+    <h2 id="resultTitle">게임 종료</h2>
+    <h3 id="finalScore"></h3>
+
+    <p>이름을 입력해 랭킹에 등록하세요.</p>
+    <input id="playerName" maxlength="12" placeholder="이름 입력">
+
+    <br>
+    <button onclick="saveRanking()">랭킹 등록</button>
+    <button onclick="backToMenu()">메뉴로 돌아가기</button>
+</div>
+
+<div id="rankingPanel" class="panel hidden">
+    <h2>🏆 명예의 전당</h2>
+    <h3>TOP 10</h3>
+    <ol id="rankingList"></ol>
+
+    <button onclick="backToMenu()">돌아가기</button>
+</div>
+
+</div>
+
+<script src="js/ball-pop-1.js"></script>
+
+</body>
+</html>
