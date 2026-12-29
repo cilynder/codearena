@@ -1,6 +1,59 @@
-#hud{position:fixed;inset:0;pointer-events:none}
-#hud .box{position:absolute;top:12px;background:var(--deep);border-radius:5px;padding:7px 14px;font-size:14px;color:var(--soft)}
-#hud .num{font-size:26px;color:#fff;display:block;font-variant-numeric:tabular-nums}
-#hl{left:12px}#hr{right:66px;text-align:right}
-#pauseb{position:absolute;top:12px;right:12px;pointer-events:auto;width:46px;height:56px;padding:0;background:var(--deep)}
-@media(max-width:760px){#hud .box{padding:4px 9px;font-size:13px}#hud .num{font-size:19px}#pauseb{height:46px}}
+#hud
+{
+  position:fixed;
+  inset:0;
+  pointer-events:none
+}
+#hud .box
+{
+  position:absolute;
+  top:12px;
+  background:var(--deep);
+  border-radius:5px;
+  padding:7px 14px;
+  font-size:14px;
+  color:var(--soft)
+}
+#hud .num
+{
+  font-size:26px;
+  color:#fff;
+  display:block;
+  font-variant-numeric:tabular-nums
+}
+#hl
+{
+  left:12px
+}
+#hr
+{
+  right:66px;
+  text-align:right
+}
+#pauseb
+{
+  position:absolute;
+  top:12px;
+  right:12px;
+  pointer-events:auto;
+  width:46px;
+  height:56px;
+  padding:0;
+  background:var(--deep)
+}
+@media(max-width:760px)
+{
+  #hud .box
+  {
+    padding:4px 9px;
+    font-size:13px
+  }
+  #hud .num
+  {
+    font-size:19px
+  }
+  #pauseb
+  {
+    height:46px
+  }
+}
