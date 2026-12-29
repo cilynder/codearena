@@ -34,6 +34,21 @@
     cover.className = "game-cover";
     cover.style.setProperty("--cover", game.color || "#303b36");
 
+    if (game.previewImage) {
+      const preview = document.createElement("img");
+      preview.className = "game-preview-image";
+      preview.src = game.previewImage;
+      preview.alt = `${game.title || "게임"} 플레이 화면 미리보기`;
+      preview.loading = "lazy";
+      preview.decoding = "async";
+      preview.addEventListener("error", () => {
+        preview.remove();
+        cover.classList.remove("has-preview");
+      }, { once: true });
+      cover.classList.add("has-preview");
+      cover.append(preview);
+    }
+
     const icon = document.createElement("span");
     icon.className = "cover-icon";
     icon.textContent = game.icon || "🎮";
