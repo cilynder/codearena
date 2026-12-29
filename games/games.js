@@ -53,7 +53,7 @@ window.PLAYHUB_GAMES = [
     color: "#29213f",
     coverLabel: "PIXEL DODGE",
     previewImage: "games/previews/pixel-dodge.webp",
-    gameUrl: "games/pixel-dodge/dodge_original.html"
+    gameUrl: "games/pixel-dodge/index.html"
   },
   {
     id: "ball-pop",
