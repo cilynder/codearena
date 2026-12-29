@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151719">
+  <meta name="description" content="다양한 웹게임을 한곳에서 찾아 플레이하세요.">
+  <title>PlayHub — 게임을 발견하고 플레이하세요</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="PlayHub 홈">
+      <span class="brand-mark">P</span><span>playhub</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a class="nav-link active" href="#games">게임</a>
+      <a class="nav-link" href="#about">소개</a>
+    </nav>
+    <a class="header-link" href="#games">게임 둘러보기 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SMALL GAMES, BIG FUN</p>
+        <h1>잠깐의 여유,<br><span>새로운 재미.</span></h1>
+        <p class="hero-description">가볍게 즐길 수 있는 다양한 웹게임을 한곳에서 만나봐.</p>
+        <a class="hero-button" href="#games">게임 찾아보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-note note-top">YOUR NEXT<br>FAVORITE GAME</div>
+        <div class="visual-board">
+          <div class="board-cell cell-a">✳</div>
+          <div class="board-cell cell-b">●</div>
+          <div class="board-cell cell-c">↗</div>
+          <div class="board-cell cell-d">+</div>
+          <div class="board-cell cell-e">?</div>
+          <div class="board-cell cell-f">■</div>
+        </div>
+        <div class="visual-note note-bottom">PLAY<br>ANYTIME.</div>
+      </div>
+      <div class="hero-index">01 <span>/</span> 01</div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>게임 둘러보기</h2>
+          <p class="section-subtitle">마음에 드는 게임을 골라 바로 시작해 봐.</p>
+        </div>
+        <div class="game-count"><strong id="gameCount">0</strong><span> GAMES</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="게임 이름이나 설명 검색" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="category-list" id="categoryList" aria-label="게임 장르 필터">
+          <button class="category-chip selected" type="button" data-category="전체">전체</button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon">⌕</span>
+        <h3>검색 결과가 없어.</h3>
+        <p>다른 검색어나 장르를 선택해 봐.</p>
+        <button class="reset-button" id="resetButton" type="button">필터 초기화</button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-number">PLAYHUB / ABOUT</div>
+      <div class="about-copy">
+        <h2>만드는 사람도,<br>플레이하는 사람도.</h2>
+        <p>PlayHub는 직접 만든 작은 게임들을 모아두는 공간이야. 새로운 게임이 추가되면 이곳에서 바로 만나볼 수 있어.</p>
+      </div>
+      <div class="about-mark" aria-hidden="true">P.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">P</span><span>playhub</span></a>
+    <span>작은 게임들을 위한 공간.</span>
+    <span class="copyright">© <span id="year"></span> PLAYHUB</span>
+  </footer>
+
+  <script src="games/games.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
