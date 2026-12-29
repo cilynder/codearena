@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PIXEL DODGE (Original)</title>
+<meta name="claude:search" content="A small pixel-art dodge game. Move a tiny square around an arena and avoid attacks that flash a red warning before they strike: lasers, crosses, safe-zone blasts, a spinning beam and bullet barrages. Survive as long as possible; attacks get faster over time. Similar to bullet-hell or Undertale-style dodge minigames.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div id="hud"><span id="hp">♥♥♥</span><span id="bf"></span><span id="sc">0.0s</span></div>
+<div id="wrap"><canvas id="c" width="160" height="160"></canvas>
+<div id="msg"><h1>PIXEL DODGE</h1><div>빨간 예고 칸을 피하세요!</div><button id="start">START</button></div>
+<div id="grab"><div id="gt"></div><div class="bar"><i id="gb1"></i></div><div class="bar"><i id="gb2"></i></div></div>
+<div id="set"><h2>KEY SETTINGS</h2><div id="rows"></div><div>버튼을 누른 뒤 원하는 키를 누르세요</div><div class="pre"><button data-p="arrows">방향키</button><button data-p="wasd">WASD</button></div><button id="close">닫기</button></div></div>
+<div id="help">이동: 아래 키 모양 · 화면 드래그 · 키는 설정에서 변경</div>
+<div id="pad"><button data-d="up" class="u">▲</button><button data-d="left" class="l">◀</button><button data-d="down" class="d">▼</button><button data-d="right" class="r">▶</button></div>
+<button id="gear">⚙ 키 설정</button>
+
+<script src="js/game.js"></script>
+</body>
+</html>

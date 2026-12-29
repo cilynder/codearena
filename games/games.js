@@ -63,4 +63,30 @@ window.PLAYHUB_GAMES = [
     coverLabel: "BALL POP",
     gameUrl: "games/ball-pop/공없애기게임2.html"
   }
+  ,
+  {
+    id: "pixel-dodge",
+    title: "PIXEL DODGE",
+    description: "빨간 예고 칸과 다양한 공격을 피해 최대한 오래 살아남으세요.",
+    category: "아케이드",
+    players: "1인 · 생존",
+    badge: "NEW",
+    icon: "🎮",
+    color: "#28213f",
+    coverLabel: "PIXEL DODGE",
+    gameUrl: "games/pixel-dodge/index.html"
+  },
+  {
+    id: "purple-eclipse",
+    title: "NEON CORE : PURPLE ECLIPSE",
+    description: "네온 우주에서 적의 공격을 피하고 기체를 강화하며 이클립스에 도전하세요.",
+    category: "액션",
+    players: "1인 · 슈팅",
+    badge: "NEW",
+    icon: "🌌",
+    color: "#39205c",
+    coverLabel: "PURPLE ECLIPSE",
+    gameUrl: "games/purple-eclipse/index.html"
+  }
+
 ];

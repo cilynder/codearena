@@ -1,0 +1,59 @@
+
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #0d0b1a;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #eef2ff;
+  }
+  .font-orb { font-family: 'Orbitron', 'Noto Sans KR', sans-serif; }
+  #game-wrap {
+    position: relative; width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, #1b1736 0%, #0b0916 100%);
+  }
+  canvas {
+    display: block; width: 100%; height: 100%;
+    max-width: 100vw; max-height: 100vh;
+    box-shadow: 0 0 40px rgba(155, 85, 255, 0.25);
+    cursor: crosshair;
+  }
+  .glass-btn {
+    background: rgba(34, 38, 68, 0.78);
+    border: 1px solid rgba(95, 245, 255, 0.65);
+    backdrop-filter: blur(8px);
+    transition: all 0.16s ease;
+    border-radius: 10px;
+  }
+  .glass-btn:hover {
+    background: rgba(54, 68, 118, 0.92);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(95, 245, 255, 0.45);
+  }
+  .sci-btn {
+    position: relative;
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    background: linear-gradient(90deg, rgba(16, 185, 255, 0.25) 0%, rgba(165, 85, 255, 0.35) 100%);
+    border-left: 4px solid #41ebff;
+    border-right: 4px solid #c373ff;
+    transition: all 0.18s ease;
+  }
+  .sci-btn:hover {
+    transform: translateX(6px) scale(1.02);
+    background: linear-gradient(90deg, rgba(16, 185, 255, 0.45) 0%, rgba(165, 85, 255, 0.55) 100%);
+    filter: drop-shadow(0 0 16px rgba(65, 235, 255, 0.55));
+  }
+  .glass-panel {
+    background: rgba(20, 18, 38, 0.88);
+    border: 1.5px solid rgba(195, 115, 255, 0.6);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(165, 95, 255, 0.2);
+    border-radius: 16px;
+  }
+  .neon-text-cyan { text-shadow: 0 0 12px rgba(75, 250, 255, 0.75), 0 0 24px rgba(75, 250, 255, 0.35); }
+  .neon-text-purple { text-shadow: 0 0 12px rgba(215, 130, 255, 0.75), 0 0 24px rgba(215, 130, 255, 0.35); }
+  .neon-text-gold { text-shadow: 0 0 12px rgba(255, 225, 95, 0.75); }
+  /* 커스텀 스크롤바 */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(30, 26, 54, 0.5); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: rgba(195, 125, 255, 0.75); border-radius: 3px; }
