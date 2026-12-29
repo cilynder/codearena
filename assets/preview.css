@@ -16,8 +16,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  background: #10131c;
 }
 .game-cover.has-preview .cover-icon {
   display: none;
@@ -41,4 +42,13 @@
 }
 @media (max-width: 520px) {
   .game-cover { height: auto; }
+}
+
+/* 세로형·가로형 스크린샷 모두 잘리지 않도록 전체 이미지 표시 */
+.game-cover.has-preview {
+  background: #10131c;
+}
+.game-preview-image {
+  object-fit: contain;
+  object-position: center;
 }
