@@ -1,6 +1,6 @@
 /*
   게임 등록 파일
-  새 게임을 추가할 때 아래 배열에 객체를 하나 더 넣으면 메인 페이지에 자동으로 표시돼.
+  previewImage: 게임 카드에 표시할 실제 플레이 스크린샷 경로
 */
 window.PLAYHUB_GAMES = [
   {
@@ -25,6 +25,7 @@ window.PLAYHUB_GAMES = [
     icon: "🖥️",
     color: "#26334b",
     coverLabel: "COMDUCK TYCOON",
+    previewImage: "games/previews/comduck-tycoon.webp",
     gameUrl: "games/comduck-tycoon/index.html"
   },
   {
@@ -37,6 +38,7 @@ window.PLAYHUB_GAMES = [
     icon: "🍽️",
     color: "#7b2938",
     coverLabel: "KITCHEN CHRONICLE",
+    previewImage: "games/previews/if-work-can-end.webp",
     gameUrl: "games/if_work_can_end/일이끝날수있다면.html"
   },
   {
@@ -49,6 +51,7 @@ window.PLAYHUB_GAMES = [
     icon: "🎵",
     color: "#493b68",
     coverLabel: "NOTE RHYTHM",
+    previewImage: "games/previews/note-rhythm.webp",
     gameUrl: "games/note-rhythm/노트 리듬게임.html"
   },
   {
@@ -61,32 +64,33 @@ window.PLAYHUB_GAMES = [
     icon: "🔵",
     color: "#173d68",
     coverLabel: "BALL POP",
+    previewImage: "games/previews/ball-pop.webp",
     gameUrl: "games/ball-pop/공없애기게임2.html"
-  }
-  ,
+  },
   {
     id: "pixel-dodge",
     title: "PIXEL DODGE",
-    description: "빨간 예고 칸과 다양한 공격을 피해 최대한 오래 살아남으세요.",
+    description: "빨간 예고 칸을 피해 오래 버텨 보세요.",
     category: "아케이드",
     players: "1인 · 생존",
     badge: "NEW",
-    icon: "🎮",
-    color: "#28213f",
+    icon: "🟥",
+    color: "#29213f",
     coverLabel: "PIXEL DODGE",
-    gameUrl: "games/pixel-dodge/index.html"
+    previewImage: "games/previews/pixel-dodge.webp",
+    gameUrl: "games/pixel-dodge/dodge_original.html"
   },
   {
-    id: "purple-eclipse",
+    id: "neon-core-eclipse",
     title: "NEON CORE : PURPLE ECLIPSE",
-    description: "네온 우주에서 적의 공격을 피하고 기체를 강화하며 이클립스에 도전하세요.",
-    category: "액션",
-    players: "1인 · 슈팅",
+    description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투를 즐겨 보세요.",
+    category: "아케이드",
+    players: "1인 · 액션",
     badge: "NEW",
-    icon: "🌌",
-    color: "#39205c",
+    icon: "🟣",
+    color: "#34205f",
     coverLabel: "PURPLE ECLIPSE",
-    gameUrl: "games/purple-eclipse/index.html"
+    previewImage: "games/previews/neon-core-eclipse.webp",
+    gameUrl: "games/neon-core/이클립스 html.html"
   }
-
 ];
