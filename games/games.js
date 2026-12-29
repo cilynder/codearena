@@ -4,18 +4,6 @@
 */
 window.PLAYHUB_GAMES = [
   {
-    id: "reaction",
-    title: "반응속도 테스트",
-    description: "화면이 바뀌는 순간을 포착해 반응속도를 측정해 봐.",
-    category: "기록",
-    players: "1인 · 기록 측정",
-    badge: "추천",
-    icon: "⚡",
-    color: "#334c3e",
-    coverLabel: "REACTION TEST",
-    gameUrl: "games/reaction/index.html"
-  },
-  {
     id: "comduck-tycoon",
     title: "컴덕 타이쿤",
     description: "컴퓨터 부품을 모으고 회사를 키워 나가는 경영 시뮬레이션.",
@@ -55,19 +43,6 @@ window.PLAYHUB_GAMES = [
     gameUrl: "games/note-rhythm/노트 리듬게임.html"
   },
   {
-    id: "ball-pop",
-    title: "공 없애기 게임",
-    description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전해 봐.",
-    category: "아케이드",
-    players: "1인 · 점수 도전",
-    badge: "NEW",
-    icon: "🔵",
-    color: "#173d68",
-    coverLabel: "BALL POP",
-    previewImage: "games/previews/ball-pop.webp",
-    gameUrl: "games/ball-pop/공없애기게임2.html"
-  },
-  {
     id: "pixel-dodge",
     title: "PIXEL DODGE",
     description: "빨간 예고 칸을 피해 오래 버텨 보세요.",
@@ -81,6 +56,19 @@ window.PLAYHUB_GAMES = [
     gameUrl: "games/pixel-dodge/dodge_original.html"
   },
   {
+    id: "ball-pop",
+    title: "공 없애기 게임",
+    description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전해 봐.",
+    category: "아케이드",
+    players: "1인 · 점수 도전",
+    badge: "NEW",
+    icon: "🔵",
+    color: "#173d68",
+    coverLabel: "BALL POP",
+    previewImage: "games/previews/ball-pop.webp",
+    gameUrl: "games/ball-pop/공없애기게임2.html"
+  },
+  {
     id: "neon-core-eclipse",
     title: "NEON CORE : PURPLE ECLIPSE",
     description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투를 즐겨 보세요.",
@@ -92,5 +80,17 @@ window.PLAYHUB_GAMES = [
     coverLabel: "PURPLE ECLIPSE",
     previewImage: "games/previews/neon-core-eclipse.webp",
     gameUrl: "games/neon-core/이클립스 html.html"
+  },
+  {
+    id: "reaction",
+    title: "반응속도 테스트",
+    description: "화면이 바뀌는 순간을 포착해 반응속도를 측정해 봐.",
+    category: "기록",
+    players: "1인 · 기록 측정",
+    badge: "추천",
+    icon: "⚡",
+    color: "#334c3e",
+    coverLabel: "REACTION TEST",
+    gameUrl: "games/reaction/index.html"
   }
 ];
