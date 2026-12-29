@@ -79,7 +79,7 @@ window.PLAYHUB_GAMES = [
     color: "#34205f",
     coverLabel: "PURPLE ECLIPSE",
     previewImage: "games/previews/neon-core-eclipse.webp",
-    gameUrl: "games/neon-core/이클립스 html.html"
+    gameUrl: "games/purple-eclipse/index.html"
   },
   {
     id: "reaction",
