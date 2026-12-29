@@ -6,7 +6,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "comduck-tycoon",
     title: "컴덕 타이쿤",
-    description: "컴퓨터 부품을 모으고 회사를 키워 나가는 경영 시뮬레이션.",
+    description: "컴퓨터 부품을 모으고 회사를 키워 나가는 경영 시뮬레이션",
     category: "시뮬레이션",
     players: "1인 · 경영",
     badge: "NEW",
@@ -19,7 +19,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "if-work-can-end",
     title: "일이 끝날 수 있다면!",
-    description: "개성 있는 셰프들과 식당을 운영하는 스토리형 경영 시뮬레이션.",
+    description: "개성 있는 셰프들과 식당을 운영하는 스토리형 경영 시뮬레이션",
     category: "시뮬레이션",
     players: "1인 · 식당 경영",
     badge: "NEW",
@@ -32,7 +32,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "note-rhythm",
     title: "노트 리듬게임",
-    description: "박자에 맞춰 노트를 치고, 직접 음악을 넣어 나만의 리듬게임을 즐겨 봐.",
+    description: "박자에 맞춰 노트를 치고, 직접 음악을 넣을 수 있는 나만의 리듬게임",
     category: "리듬",
     players: "1인 · 리듬",
     badge: "NEW",
@@ -45,7 +45,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "pixel-dodge",
     title: "PIXEL DODGE",
-    description: "빨간 예고 칸을 피해 오래 버텨 보세요.",
+    description: "여러 공격 요소들을 피해 오랫동안 살아남는 생존 게임",
     category: "아케이드",
     players: "1인 · 생존",
     badge: "NEW",
@@ -58,7 +58,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "ball-pop",
     title: "공 없애기 게임",
-    description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전해 봐.",
+    description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전하는 아케이드 게임",
     category: "아케이드",
     players: "1인 · 점수 도전",
     badge: "NEW",
@@ -71,7 +71,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "neon-core-eclipse",
     title: "NEON CORE : PURPLE ECLIPSE",
-    description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투를 즐겨 보세요.",
+    description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투 액션게임",
     category: "아케이드",
     players: "1인 · 액션",
     badge: "NEW",
@@ -84,7 +84,7 @@ window.PLAYHUB_GAMES = [
   {
     id: "reaction",
     title: "반응속도 테스트",
-    description: "화면이 바뀌는 순간을 포착해 반응속도를 측정해 봐.",
+    description: "화면이 바뀌는 순간을 포착하는 반응속도 측정 게임",
     category: "기록",
     players: "1인 · 기록 측정",
     badge: "추천",
