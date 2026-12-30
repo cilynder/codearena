@@ -71,15 +71,28 @@ window.PLAYHUB_GAMES = [
   {
     id: "neon-core-eclipse",
     title: "NEON CORE : PURPLE ECLIPSE",
-    description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투 액션게임",
+    description: "네온 코어를 중심으로 펼쳐지는 아케이드 전투 슈팅게임",
     category: "아케이드",
-    players: "1인 · 액션",
+    players: "1인 · 슈팅",
     badge: "추천",
     icon: "🟣",
     color: "#34205f",
     coverLabel: "PURPLE ECLIPSE",
     previewImage: "games/previews/neon-core-eclipse.webp",
     gameUrl: "games/purple-eclipse/index.html"
+  },
+  {
+    id: "garden-gnomes",
+    title: "garden-gnomes",
+    description: "플레이어를 날려 최고 거리를 갱신하는 아케이드게임",
+    category: "아케이드",
+    players: "1인 · 점수 도전",
+    badge: "추천",
+    icon: "🟣",
+    color: "#34205f",
+    coverLabel: "GARDEN GNOMES",
+    previewImage: "games/previews/garden-gnomes.webp",
+    gameUrl: "games/garden-gnomes/index.html"
   },
   {
     id: "reaction",
