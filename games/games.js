@@ -184,17 +184,5 @@ window.PLAYHUB_GAMES = [
     coverLabel: "PUKPUK TAG",
     previewImage: "games/previews/pukpuk-tag.webp",
     gameUrl: "games/pukpuk-tag/index.html"
-  },
-  {
-    id: "reaction",
-    title: "반응속도 테스트",
-    description: "화면이 바뀌는 순간을 포착하는 반응속도 측정 게임",
-    category: "기록",
-    players: "1인 · 기록 측정",
-    badge: "추천",
-    icon: "⚡",
-    color: "#334c3e",
-    coverLabel: "REACTION TEST",
-    gameUrl: "games/reaction/index.html"
   }
 ];
