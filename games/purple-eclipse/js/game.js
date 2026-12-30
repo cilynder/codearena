@@ -428,7 +428,7 @@ function renderUI() {
     uiLayer.innerHTML = `
       <div class="glass-panel p-6 w-full max-w-sm text-center border-amber-400/70">
         <h3 class="font-orb text-xl font-bold text-amber-300 mb-1">DEV ACCESS</h3>
-        <p class="text-xs text-slate-300 mb-4">개발자 보안 코드를 입력하세요 (7777)</p>
+        <p class="text-xs text-slate-300 mb-4">개발자 보안 코드를 입력하세요</p>
         <input id="pw-input" type="password" maxlength="12" class="w-full px-4 py-2.5 rounded-lg bg-slate-900/90 border border-cyan-400 text-center text-white text-lg tracking-widest outline-none mb-3" placeholder="••••" autofocus>
         <p id="pw-err" class="text-xs text-rose-400 h-4 mb-2"></p>
         <div class="flex gap-2">
