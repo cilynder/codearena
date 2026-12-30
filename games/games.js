@@ -41,7 +41,7 @@ window.PLAYHUB_GAMES = [
     coverLabel: "ARROW GAME",
     previewImage: "games/previews/arrow-game.webp",
     gameUrl: "games/arrow-game/index.html"
-  }
+  },
   {
     id: "note-rhythm",
     title: "노트 리듬게임",
