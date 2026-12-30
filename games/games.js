@@ -30,6 +30,19 @@ window.PLAYHUB_GAMES = [
     gameUrl: "games/comduck-tycoon/index.html"
   },
   {
+    id: "arrow-game",
+    title: "화살표 게임",
+    description: "모양에 맞춰 알맞은 화살표 키를 눌러야 하는 타임어택 게임",
+    category: "아케이드",
+    players: "1~6인 · 타임어택",
+    badge: "중독성",
+    icon: "🟥",
+    color: "#29213f",
+    coverLabel: "ARROW GAME",
+    previewImage: "games/previews/arrow-game.webp",
+    gameUrl: "games/arrow-game/index.html"
+  }
+  {
     id: "note-rhythm",
     title: "노트 리듬게임",
     description: "박자에 맞춰 노트를 치고, 직접 음악을 넣을 수 있는 나만의 리듬게임",
