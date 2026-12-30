@@ -162,9 +162,9 @@ window.PLAYHUB_GAMES = [
   {
     id: "onenight-jump",
     title: "한밤의 폴짝",
-    description: "개구리를 조종하며 연잎 위로 점프시키는 기록 도전 아케이드 게임",
-    category: "아케이드",
-    players: "1인 · 점수 도전",
+    description: "개구리를 박자에 맞춰 연잎에 착지 시키는 리듬 게임",
+    category: "리듬",
+    players: "1인 · 리듬",
     badge: "추천",
     icon: "🟥",
     color: "#29213f",
