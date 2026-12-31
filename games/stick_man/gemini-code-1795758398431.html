@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTIMATE STICKMAN CLASH - MAXIMUM OVERHAUL 3.0</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #010103;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        #game-container {
+            position: relative;
+            width: 1050px;
+            height: 620px;
+            background: #05050b;
+            box-shadow: 0 0 110px rgba(0,255,180,0.5);
+            border: 2px solid #222;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        canvas { display: block; }
+        .screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background: rgba(3, 3, 7, 0.99);
+            z-index: 10;
+        }
+        h1 {
+            font-size: 56px; margin-bottom: 5px; color: #00ffb4;
+            text-shadow: 0 0 35px rgba(0,255,180,0.8); letter-spacing: 4px;
+        }
+        .subtitle { color: #888; font-size: 14px; margin-bottom: 25px; letter-spacing: 1px; }
+        .btn {
+            background: linear-gradient(135deg, #00ffb4, #0099ff);
+            color: #0c0c0c; border: none; padding: 16px 52px;
+            font-size: 20px; font-weight: bold; cursor: pointer;
+            margin: 15px; border-radius: 35px;
+            box-shadow: 0 0 25px rgba(0,255,180,0.6); transition: 0.2s;
+        }
+        .btn:hover { transform: scale(1.08); box-shadow: 0 0 45px rgba(0,255,180,0.9); }
+        
+        .controls-info {
+            display: flex; gap: 30px; margin-top: 15px; background: rgba(255,255,255,0.02);
+            padding: 18px 28px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
+            text-align: left;
+        }
+        .controls-info div { font-size: 13px; color: #aaa; line-height: 1.6; }
+        .controls-info span { color: #00ffb4; font-weight: bold; }
+
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; display: none; padding: 25px; box-sizing: border-box;
+            justify-content: space-between; align-items: flex-start;
+        }
+        .player-hud { width: 42%; }
+        .hud-name { font-size: 15px; font-weight: bold; margin-bottom: 5px; letter-spacing: 1px; }
+        .bar-container {
+            width: 100%; background: rgba(255,255,255,0.06); height: 18px;
+            border-radius: 9px; overflow: hidden; border: 2px solid rgba(255,255,255,0.12);
+            margin-bottom: 6px;
+        }
+        .bar-fill { height: 100%; width: 100%; transition: width 0.08s ease-out; }
+        #p1-hp { background: linear-gradient(90deg, #0044ff, #00ffb4); }
+        #p2-hp { background: linear-gradient(90deg, #ff1111, #ff7700); float: right; }
+        #p1-energy { background: linear-gradient(90deg, #9900ff, #00ffff); width: 100%; }
+        #p2-energy { background: linear-gradient(90deg, #ff0099, #ffff00); width: 100%; float: right; }
+        .weapon-indicator { margin-top: 4px; font-size: 12px; color: #ccc; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="home-screen" class="screen">
+        <h1>STICKMAN CLASH 3.0</h1>
+        <div class="subtitle">번개 및 체력 밸런스 상향 & 히트스톱 타격감 오버홀 버전</div>
+        
+        <div class="controls-info">
+            <div>
+                <span>[ 1P 조작 (BLUE) ]</span><br>
+                이동: A, D | 점프: W<br>
+                일반공격 (게이지 33%): J<br>
+                특수 궁극기 (게이지 100%): K<br>
+                무기변경: 숫자 1 ~ 5
+            </div>
+            <div>
+                <span>[ 2P 조작 (RED) ]</span><br>
+                이동: ◀, ▶ | 점프: ▲<br>
+                일반공격 (게이지 33%): L (또는 Num 0)<br>
+                특수 궁극기 (게이지 100%): N (또는 Num .)<br>
+                무기변경: 숫자 6 ~ 0
+            </div>
+        </div>
+
+        <button class="btn" onclick="startGame()">BATTLE START</button>
+    </div>
+
+    <div id="gameover-screen" class="screen" style="display: none;">
+        <h1 id="winner-text">VICTORY</h1>
+        <div class="subtitle" id="winner-sub">상대를 완벽하게 제압했습니다!</div>
+        <button class="btn" onclick="returnHome()">메인 화면으로</button>
+    </div>
+
+    <div id="ui-layer">
+        <div class="player-hud">
+            <div class="hud-name" style="color: #00ffb4;">PLAYER 1</div>
+            <div class="bar-container"><div id="p1-hp" class="bar-fill"></div></div>
+            <div class="bar-container" style="height: 10px;"><div id="p1-energy" class="bar-fill"></div></div>
+            <div id="p1-weapon" class="weapon-indicator">무기 [1]: 하이퍼 검</div>
+        </div>
+        <div class="player-hud" style="text-align: right;">
+            <div class="hud-name" style="color: #ff5555;">PLAYER 2</div>
+            <div class="bar-container"><div id="p2-hp" class="bar-fill"></div></div>
+            <div class="bar-container" style="height: 10px;"><div id="p2-energy" class="bar-fill" style="float:right;"></div></div>
+            <div id="p2-weapon" class="weapon-indicator" style="text-align: right;">무기 [1]: 하이퍼 검</div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas" width="1050" height="620"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let gameState = 'HOME';
+    const keys = {};
+
+    window.addEventListener('keydown', e => {
+        keys[e.code] = true;
+        if (gameState === 'PLAY') {
+            if (['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)) {
+                player1.weaponIndex = parseInt(e.code.replace('Digit', '')) - 1;
+            }
+            const p2Keys = { 'Digit6':0, 'Digit7':1, 'Digit8':2, 'Digit9':3, 'Digit0':4 };
+            if (p2Keys[e.code] !== undefined) {
+                player2.weaponIndex = p2Keys[e.code];
+            }
+        }
+    });
+    window.addEventListener('keyup', e => keys[e.code] = false);
+
+    let shakeTimer = 0, shakeIntensity = 0;
+    let hitStopTimer = 0; // 히트스톱(프레임 정지) 타이머 추가
+
+    function triggerShake(intensity, duration) {
+        shakeIntensity = intensity;
+        shakeTimer = duration;
+    }
+
+    function triggerHitStop(duration) {
+        hitStopTimer = duration;
+    }
+
+    const weapons = [
+        { id: 0, name: "하이퍼 검", type: "sword", dmg: 14, range: 90, desc: "전방 횡베기 & 십자 참격 웨이브" },
+        { id: 1, name: "어스퀘이크 해머", type: "hammer", dmg: 22, range: 110, desc: "대지 충격파 & 광역 스턴 다운" },
+        { id: 2, name: "펄스 블스터", type: "gun", dmg: 10, range: 600, desc: "고속 탄환 & 연발 사격" },
+        { id: 3, name: "사신 낫", type: "scythe", dmg: 24, range: 100, desc: "휠윈드 참살 회전 폭풍" },
+        { id: 4, name: "플라즈마 지팡이", type: "staff", dmg: 12, range: 500, desc: "관통 레이저 & 강력 낙뢰 폭격" }
+    ];
+
+    const platforms = [
+        { x: 120, y: 460, w: 260, h: 16 },
+        { x: 670, y: 460, w: 260, h: 16 },
+        { x: 375, y: 320, w: 300, h: 16 },
+        { x: 150, y: 190, w: 220, h: 16 },
+        { x: 680, y: 190, w: 220, h: 16 }
+    ];
+
+    class ParticleManager {
+        constructor() { this.particles = []; }
+        add(x, y, color, count = 20, speed = 7) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = Math.random() * speed + 1;
+                this.particles.push({
+                    x, y, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
+                    alpha: 1, decay: Math.random() * 0.025 + 0.008, color, size: Math.random() * 6 + 2
+                });
+            }
+        }
+        update() {
+            for (let i = this.particles.length - 1; i >= 0; i--) {
+                let p = this.particles[i];
+                p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+                if (p.alpha <= 0) this.particles.splice(i, 1);
+            }
+        }
+        draw() {
+            this.particles.forEach(p => {
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 10; ctx.shadowColor = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            });
+        }
+    }
+    const particles = new ParticleManager();
+
+    class ThunderManager {
+        constructor() { this.charges = []; }
+        addCharge(targetX, targetY, caster, owner) {
+            this.charges.push({
+                x: targetX, y: targetY, timer: 25, owner: owner, 
+                maxTimer: 25, target: caster === player1 ? player2 : player1
+            });
+        }
+        update() {
+            for (let i = this.charges.length - 1; i >= 0; i--) {
+                let c = this.charges[i];
+                c.timer--;
+                if (c.timer % 3 === 0) {
+                    particles.add(c.x + (Math.random()*30 - 15), c.y - 80, '#ffff00', 4, 5);
+                }
+                if (c.timer <= 0) {
+                    let t = c.target;
+                    let tCx = t.x + t.width / 2;
+                    if (Math.abs(tCx - c.x) < 70) {
+                        t.hp -= 48; // 번개 데미지 대폭 상향 (48)
+                        t.vy -= 16;
+                        t.stunTimer = 75;
+                        particles.add(tCx, t.y + t.height/2, '#ffff00', 60, 13);
+                        triggerShake(30, 32);
+                        triggerHitStop(8); // 강력한 피격 시 히트스톱 발생
+                    } else {
+                        particles.add(c.x, 550, '#ff00ff', 30, 10);
+                        triggerShake(14, 16);
+                    }
+                    this.charges.splice(i, 1);
+                }
+            }
+        }
+        draw() {
+            this.charges.forEach(c => {
+                ctx.save();
+                let progress = 1.0 - (c.timer / c.maxTimer);
+                ctx.strokeStyle = `rgba(255, 0, 80, ${0.4 + progress * 0.6})`;
+                ctx.lineWidth = 3 + (progress * 6);
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(c.x, 0);
+                ctx.lineTo(c.x, 550);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.strokeStyle = '#ffff00';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.ellipse(c.x, 550, 50 * progress, 18 * progress, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+        }
+    }
+    const thunders = new ThunderManager();
+
+    class Fighter {
+        constructor(x, y, color, isP1) {
+            this.x = x; this.y = y;
+            this.vx = 0; this.vy = 0;
+            this.width = 34; this.height = 66;
+            this.color = color;
+            this.isP1 = isP1;
+            this.hp = 150; this.maxHp = 150; // 플레이어 체력 상향 (150)
+            this.energy = 0; this.maxEnergy = 100;
+            this.isGrounded = false;
+            this.facing = isP1 ? 1 : -1;
+            this.weaponIndex = 0;
+            this.attackCooldown = 0;
+            this.isAttacking = false;
+            this.isUltAttack = false;
+            this.attackAnim = 0;
+            this.maxAttackAnim = 24;
+            this.stunTimer = 0;
+            this.projectiles = [];
+        }
+
+        update(target) {
+            if (this.energy < this.maxEnergy) {
+                this.energy = Math.min(this.maxEnergy, this.energy + 0.38);
+            }
+
+            if (this.stunTimer > 0) {
+                this.stunTimer--;
+                this.vy += 0.68; this.y += this.vy;
+                this.checkPlatformCollision();
+                return;
+            }
+
+            this.vy += 0.68;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.vx *= 0.82;
+
+            this.checkPlatformCollision();
+
+            if (this.x < 20) this.x = 20;
+            if (this.x > canvas.width - 54) this.x = canvas.width - 54;
+            if (this.y > canvas.height + 100) { this.hp = 0; }
+
+            if (this.attackCooldown > 0) this.attackCooldown--;
+            if (this.attackAnim > 0) {
+                this.attackAnim--;
+            } else {
+                this.isAttacking = false;
+                this.isUltAttack = false;
+            }
+
+            if (this.isP1) {
+                if (keys['KeyA']) { this.vx = -5.8; this.facing = -1; }
+                if (keys['KeyD']) { this.vx = 5.8; this.facing = 1; }
+                if (keys['KeyW'] && this.isGrounded) { this.vy = -15.0; this.isGrounded = false; }
+                
+                if (keys['KeyJ'] && this.attackCooldown === 0 && this.energy >= 33) {
+                    this.energy -= 33;
+                    this.performAttack(target, false);
+                }
+                if (keys['KeyK'] && this.attackCooldown === 0 && this.energy >= 100) {
+                    this.energy = 0;
+                    this.performAttack(target, true);
+                }
+            } else {
+                if (keys['ArrowLeft']) { this.vx = -5.8; this.facing = -1; }
+                if (keys['ArrowRight']) { this.vx = 5.8; this.facing = 1; }
+                if (keys['ArrowUp'] && this.isGrounded) { this.vy = -15.0; this.isGrounded = false; }
+                
+                if ((keys['KeyL'] || keys['Numpad0']) && this.attackCooldown === 0 && this.energy >= 33) {
+                    this.energy -= 33;
+                    this.performAttack(target, false);
+                }
+                if ((keys['KeyN'] || keys['NumpadDecimal']) && this.attackCooldown === 0 && this.energy >= 100) {
+                    this.energy = 0;
+                    this.performAttack(target, true);
+                }
+            }
+
+            for (let i = this.projectiles.length - 1; i >= 0; i--) {
+                let p = this.projectiles[i];
+                p.x += p.vx;
+                if (p.x > target.x && p.x < target.x + target.width &&
+                    p.y > target.y && p.y < target.y + target.height) {
+                    target.hp -= p.dmg;
+                    target.vx += p.facing * p.knock;
+                    if(p.stun) target.stunTimer = p.stun;
+                    particles.add(p.x, p.y, p.color, 20, 8);
+                    triggerShake(p.isUlt ? 22 : 6, p.isUlt ? 30 : 9);
+                    if (p.isUlt) triggerHitStop(5);
+                    this.projectiles.splice(i, 1);
+                } else if (p.x < 0 || p.x > canvas.width) {
+                    this.projectiles.splice(i, 1);
+                }
+            }
+        }
+
+        checkPlatformCollision() {
+            const groundY = 550;
+            this.isGrounded = false;
+
+            if (this.y + this.height >= groundY) {
+                this.y = groundY - this.height;
+                this.vy = 0;
+                this.isGrounded = true;
+            }
+
+            platforms.forEach(p => {
+                if (this.x + this.width > p.x && this.x < p.x + p.w &&
+                    this.y + this.height >= p.y && this.y + this.height <= p.y + 16 &&
+                    this.vy >= 0) {
+                    this.y = p.y - this.height;
+                    this.vy = 0;
+                    this.isGrounded = true;
+                }
+            });
+        }
+
+        performAttack(target, isUlt) {
+            const w = weapons[this.weaponIndex];
+            this.attackCooldown = isUlt ? 45 : 20;
+            this.isAttacking = true;
+            this.isUltAttack = isUlt;
+            this.maxAttackAnim = isUlt ? 35 : 18;
+            this.attackAnim = this.maxAttackAnim;
+
+            let dist = Math.abs((this.x + this.width/2) - (target.x + target.width/2));
+
+            if (w.type === 'sword') {
+                let range = isUlt ? 210 : w.range;
+                let dmg = isUlt ? 38 : w.dmg;
+                if (dist < range && Math.abs(this.y - target.y) < 75) {
+                    target.hp -= dmg;
+                    target.vx += this.facing * (isUlt ? 22 : 12);
+                    if (isUlt) triggerHitStop(4);
+                }
+                if (isUlt) {
+                    this.projectiles.push({ x: this.x + (this.facing*this.width), y: this.y + 18, vx: this.facing * 22, dmg: 26, knock: 16, facing: this.facing, color: '#00ffb4', isUlt: true });
+                    this.projectiles.push({ x: this.x + (this.facing*this.width), y: this.y + 36, vx: this.facing * 22, dmg: 26, knock: 16, facing: this.facing, color: '#00ffb4', isUlt: true });
+                }
+                particles.add(this.x + (this.facing*35), this.y + 28, '#00ffb4', isUlt ? 40 : 15, 8);
+                triggerShake(isUlt ? 18 : 5, 15);
+            } 
+            else if (w.type === 'hammer') {
+                let range = isUlt ? 230 : w.range;
+                let dmg = isUlt ? 50 : w.dmg;
+                if (dist < range && Math.abs(this.y - target.y) < 95) {
+                    target.hp -= dmg;
+                    target.vx += this.facing * (isUlt ? 30 : 16);
+                    target.vy -= isUlt ? 18 : 8;
+                    target.stunTimer = isUlt ? 120 : 50;
+                    particles.add(target.x + target.width/2, target.y + target.height/2, '#ff9900', isUlt ? 70 : 25, 12);
+                    triggerShake(isUlt ? 32 : 14, 26);
+                    if (isUlt) triggerHitStop(7);
+                } else {
+                    particles.add(this.x + (this.facing * 60), 550, '#ff9900', 30, 10);
+                    triggerShake(isUlt ? 18 : 8, 15);
+                }
+            } 
+            else if (w.type === 'gun') {
+                let count = isUlt ? 6 : 1;
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        this.projectiles.push({ x: this.x + (this.facing*this.width), y: this.y + 16 + (i*4), vx: this.facing * 22, dmg: isUlt ? 12 : w.dmg, knock: 6, facing: this.facing, color: '#00ffff', isUlt: isUlt });
+                    }, i * 50);
+                }
+                triggerShake(isUlt ? 16 : 4, 15);
+            } 
+            else if (w.type === 'scythe') {
+                let range = isUlt ? 200 : w.range;
+                let dmg = isUlt ? 52 : w.dmg;
+                if (dist < range && Math.abs(this.y - target.y) < 85) {
+                    target.hp -= dmg;
+                    target.vx += this.facing * (isUlt ? 38 : 16);
+                    target.vy -= 15;
+                    particles.add(target.x + target.width/2, target.y + target.height/2, '#ff3333', isUlt ? 65 : 16, 12);
+                    triggerShake(isUlt ? 30 : 10, 24);
+                    if (isUlt) triggerHitStop(6);
+                }
+            } 
+            else if (w.type === 'staff') {
+                if (isUlt) {
+                    let targetX = target.x + target.width / 2;
+                    thunders.addCharge(targetX, target.y, this, this.isP1);
+                    triggerShake(12, 16);
+                } else {
+                    this.projectiles.push({ x: this.x + (this.facing*this.width), y: this.y + 20, vx: this.facing * 26, dmg: w.dmg, knock: 9, facing: this.facing, color: '#ff00ff', isUlt: false });
+                }
+            }
+        }
+
+        draw() {
+            ctx.save();
+            ctx.strokeStyle = this.stunTimer > 0 ? '#ffff00' : this.color;
+            ctx.lineWidth = 4.0;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = this.color;
+
+            const cx = this.x + this.width / 2;
+            const cy = this.y;
+
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.beginPath(); ctx.ellipse(cx, 550, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+            let bodyLean = 0;
+            let armAngle = 0;
+
+            if (this.isAttacking) {
+                let p = 1.0 - (this.attackAnim / this.maxAttackAnim);
+                let wType = weapons[this.weaponIndex].type;
+
+                if (this.isUltAttack) {
+                    if (wType === 'sword') {
+                        bodyLean = Math.sin(p * Math.PI * 3) * 1.0 * this.facing;
+                        armAngle = (p * Math.PI * 5.5) * this.facing;
+                    } else if (wType === 'hammer') {
+                        bodyLean = -Math.sin(p * Math.PI) * 1.2 * this.facing;
+                        armAngle = (3.2 - (p * 6.2)) * this.facing;
+                    } else if (wType === 'scythe') {
+                        bodyLean = Math.sin(p * Math.PI * 4) * 1.1 * this.facing;
+                        armAngle = (p * Math.PI * 6.5) * this.facing;
+                    } else if (wType === 'staff') {
+                        bodyLean = -0.5 * this.facing;
+                        armAngle = -2.7 * this.facing;
+                    } else {
+                        bodyLean = -0.5 * this.facing;
+                        armAngle = 0.2 * this.facing;
+                    }
+                } else {
+                    if (wType === 'sword') {
+                        bodyLean = Math.sin(p * Math.PI) * 0.35 * this.facing;
+                        armAngle = (-0.7 + (p * 2.4)) * this.facing;
+                    } else if (wType === 'hammer') {
+                        bodyLean = -Math.sin(p * Math.PI) * 0.6 * this.facing;
+                        armAngle = (2.2 - (p * 4.2)) * this.facing;
+                    } else if (wType === 'scythe') {
+                        bodyLean = Math.sin(p * Math.PI) * 0.45 * this.facing;
+                        armAngle = (p * Math.PI * 2.2) * this.facing;
+                    } else {
+                        bodyLean = 0.15 * this.facing;
+                        armAngle = 0.15 * this.facing;
+                    }
+                }
+            }
+
+            ctx.save();
+            ctx.translate(cx, cy + 24);
+            ctx.rotate(bodyLean);
+
+            ctx.beginPath(); ctx.arc(0, -12, 11, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(0, 24); ctx.stroke();
+
+            ctx.save();
+            ctx.translate(0, 6);
+            ctx.rotate(armAngle);
+
+            let armLength = 22;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(this.facing * armLength, 4);
+            ctx.stroke();
+
+            let wType = weapons[this.weaponIndex].type;
+            let wx = this.facing * armLength;
+            let wy = 4;
+
+            if (wType === 'sword') {
+                ctx.strokeStyle = this.isUltAttack ? '#ffffff' : '#00ffb4'; 
+                ctx.lineWidth = this.isUltAttack ? 7.0 : 4.8;
+                ctx.beginPath();
+                ctx.moveTo(wx, wy);
+                ctx.lineTo(wx + (this.facing * (this.isUltAttack ? 48 : 34)), wy - (this.isUltAttack ? 15 : 6));
+                ctx.stroke();
+                
+                if (this.isAttacking) {
+                    ctx.strokeStyle = this.isUltAttack ? 'rgba(0,255,180,0.95)' : 'rgba(0,255,180,0.4)'; 
+                    ctx.lineWidth = this.isUltAttack ? 20 : 9;
+                    ctx.beginPath(); ctx.arc(wx, wy, this.isUltAttack ? 60 : 34, 0, Math.PI * 1.5); ctx.stroke();
+                }
+            } else if (wType === 'hammer') {
+                ctx.fillStyle = '#ff9900'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+                let hx = this.facing > 0 ? wx + 2 : wx - (this.isUltAttack ? 38 : 26);
+                let hw = this.isUltAttack ? 38 : 26;
+                let hh = this.isUltAttack ? 30 : 20;
+                ctx.fillRect(hx, wy - 15, hw, hh);
+                ctx.strokeRect(hx, wy - 15, hw, hh);
+
+                if (this.isAttacking) {
+                    ctx.strokeStyle = 'rgba(255, 153, 0, 0.7)';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.arc(wx, wy, this.isUltAttack ? 55 : 35, 0, Math.PI * 2); ctx.stroke();
+                }
+            } else if (wType === 'gun') {
+                ctx.fillStyle = '#00ffff';
+                let gx = this.facing > 0 ? wx : wx - 18;
+                ctx.fillRect(gx, wy - 4, 18, 8);
+            } else if (wType === 'scythe') {
+                ctx.strokeStyle = '#ff3333'; ctx.lineWidth = this.isUltAttack ? 7.0 : 4.8;
+                ctx.beginPath();
+                ctx.moveTo(wx, wy);
+                ctx.lineTo(wx + (this.facing * 34), wy - 25);
+                ctx.lineTo(wx + (this.facing * 48), wy - 8);
+                ctx.stroke();
+            } else if (wType === 'staff') {
+                ctx.strokeStyle = '#ff00ff'; ctx.lineWidth = 4.8;
+                ctx.beginPath();
+                ctx.moveTo(wx, wy + 4);
+                ctx.lineTo(wx + (this.facing * 26), wy - 16);
+                ctx.stroke();
+                ctx.fillStyle = '#ffff00';
+                ctx.beginPath(); ctx.arc(wx + (this.facing * 26), wy - 18, this.isUltAttack ? 10.5 : 5, 0, Math.PI * 2); ctx.fill();
+            }
+
+            ctx.restore();
+            ctx.restore();
+
+            let legMove = Math.abs(this.vx) > 0.5 ? Math.sin(Date.now() / 38) * 15 : 5;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + 48); ctx.lineTo(cx - legMove, cy + 66);
+            ctx.moveTo(cx, cy + 48); ctx.lineTo(cx + legMove, cy + 66);
+            ctx.stroke();
+
+            this.projectiles.forEach(p => {
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.isUlt ? 13 : 6, 0, Math.PI * 2); ctx.fill();
+            });
+
+            ctx.restore();
+        }
+    }
+
+    let player1, player2;
+
+    function startGame() {
+        document.getElementById('home-screen').style.display = 'none';
+        document.getElementById('ui-layer').style.display = 'flex';
+        player1 = new Fighter(200, 300, '#00ffb4', true);
+        player2 = new Fighter(800, 300, '#ff4d4d', false);
+        gameState = 'PLAY';
+    }
+
+    function returnHome() {
+        document.getElementById('gameover-screen').style.display = 'none';
+        document.getElementById('home-screen').style.display = 'flex';
+        document.getElementById('ui-layer').style.display = 'none';
+        gameState = 'HOME';
+    }
+
+    function animate() {
+        ctx.save();
+        if (shakeTimer > 0) {
+            shakeTimer--;
+            ctx.translate((Math.random() - 0.5) * shakeIntensity, (Math.random() - 0.5) * shakeIntensity);
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawBackgroundAndPlatforms();
+
+        if (gameState === 'PLAY') {
+            // 히트스톱(프레임 정지) 연출 처리
+            if (hitStopTimer > 0) {
+                hitStopTimer--;
+            } else {
+                player1.update(player2);
+                player2.update(player1);
+                thunders.update();
+                particles.update();
+            }
+
+            thunders.draw();
+            particles.draw();
+
+            player1.draw();
+            player2.draw();
+
+            document.getElementById('p1-hp').style.width = Math.max(0, (player1.hp / player1.maxHp) * 100) + '%';
+            document.getElementById('p2-hp').style.width = Math.max(0, (player2.hp / player2.maxHp) * 100) + '%';
+            document.getElementById('p1-energy').style.width = (player1.energy / player1.maxEnergy) * 100 + '%';
+            document.getElementById('p2-energy').style.width = (player2.energy / player2.maxEnergy) * 100 + '%';
+
+            document.getElementById('p1-weapon').innerText = `무기 [${player1.weaponIndex+1}]: ${weapons[player1.weaponIndex].name} (${weapons[player1.weaponIndex].desc})`;
+            document.getElementById('p2-weapon').innerText = `무기 [${player2.weaponIndex+1}]: ${weapons[player2.weaponIndex].name} (${weapons[player2.weaponIndex].desc})`;
+
+            if (player1.hp <= 0 || player2.hp <= 0) {
+                gameState = 'GAMEOVER';
+                document.getElementById('gameover-screen').style.display = 'flex';
+                let p1Won = player2.hp <= 0;
+                document.getElementById('winner-text').innerText = p1Won ? 'PLAYER 1 승리!' : 'PLAYER 2 승리!';
+                document.getElementById('winner-text').style.color = p1Won ? '#00ffb4' : '#ff4d4d';
+                document.getElementById('winner-sub').innerText = p1Won ? '치명적인 번개와 콤보 공세로 승리를 거머쥐었습니다!' : '강력한 상대의 공격에 무릎을 꿇었습니다!';
+            }
+        }
+
+        ctx.restore();
+        requestAnimationFrame(animate);
+    }
+
+    function drawBackgroundAndPlatforms() {
+        let grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#0a0a18'); grad.addColorStop(1, '#020205');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#0d0d1a';
+        ctx.fillRect(0, 550, canvas.width, 70);
+        ctx.strokeStyle = '#00ffb4'; ctx.lineWidth = 2; ctx.shadowBlur = 14; ctx.shadowColor = '#00ffb4';
+        ctx.beginPath(); ctx.moveTo(0, 550); ctx.lineTo(canvas.width, 550); ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        platforms.forEach(p => {
+            ctx.fillStyle = '#141424';
+            ctx.fillRect(p.x, p.y, p.w, p.h);
+            ctx.strokeStyle = '#0099ff';
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 10; ctx.shadowColor = '#0099ff';
+            ctx.strokeRect(p.x, p.y, p.w, p.h);
+            ctx.shadowBlur = 0;
+        });
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
