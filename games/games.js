@@ -69,6 +69,19 @@ window.PLAYHUB_GAMES = [
     gameUrl: "games/pixel-dodge/index.html"
   },
   {
+    id: "stick-man",
+    title: "스틱맨 게임",
+    description: "스틱맨을 조종하여 다른 플레이어와 전투하는 멀티 액션 게임",
+    category: "아케이드",
+    players: "2인 · 배틀",
+    badge: "추천",
+    icon: "🔵",
+    color: "#173d68",
+    coverLabel: "STICK MAN",
+    previewImage: "games/previews/stick-man.webp",
+    gameUrl: "games/stick-man/index.html"
+  },
+  {
     id: "ball-pop",
     title: "공 없애기 게임",
     description: "움직이는 공을 클릭해 점수를 얻고 목표 점수에 도전하는 아케이드 게임",
